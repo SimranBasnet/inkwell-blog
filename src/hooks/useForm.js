@@ -38,7 +38,7 @@ const useForm = (initialValues, validationSchema) => {
     } catch (err) {
       const newErrors  = {};
       const allTouched = {};
-      err.inner.forEach((e) => {
+      err.inner.forEach((e) => { 
         newErrors[e.path]  = e.message;
         allTouched[e.path] = true;
       });

@@ -156,4 +156,4 @@ const authSlice = createSlice({
 });
 
 export const { clearAuthError } = authSlice.actions;
-export default authSlice.reducer;
+export default authSlice.reducer;  

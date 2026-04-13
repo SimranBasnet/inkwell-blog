@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ROUTES from './routePaths';
+import Nav from '../components/layout/Nav';
 import PrivateRoute   from '../components/layout/PrivateRoute';
 import LoginPage      from '../pages/auth/LoginPage';
 import RegisterPage   from '../pages/auth/RegisterPage';
@@ -10,6 +11,7 @@ import EditorPage     from '../pages/dashboard/EditorPage';
 
 const AppRouter = () => (
   <BrowserRouter>
+  <Nav />
     <Routes>
       <Route path={ROUTES.HOME}        element={<HomePage />} />
       <Route path={ROUTES.LOGIN}       element={<LoginPage />} />

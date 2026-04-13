@@ -18,7 +18,7 @@ const LoginPage = () => {
     e.preventDefault();
     const isValid = await validate();
     if (!isValid) return;
-    await login(values);
+    await login(values);   
   };
 
   return (

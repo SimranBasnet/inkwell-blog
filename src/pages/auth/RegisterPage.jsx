@@ -84,4 +84,4 @@ const styles = {
   link:   { color: '#c0392b', fontWeight: 600, textDecoration: 'none' },
 };
 
-export default RegisterPage;
+export default RegisterPage;    
