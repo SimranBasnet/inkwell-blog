@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { clearPostError, clearSelectedPost, clearSuccessMsg, createPost, deletePost, fetchPostById, fetchPosts, updatePost } from "../features/posts/postsSlice";
 
 const usePosts = () => {
-    const dispatch = useDispatch();
+    const dispatch = useDispatch();  
 
     const {
         posts,

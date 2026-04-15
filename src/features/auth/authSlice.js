@@ -30,8 +30,8 @@ export const loginUser = createAsyncThunk(
       await new Promise((r) => setTimeout(r, 600));
 
       const mockUsers = [
-        { id: 1, name: 'Alex Rivera', email: 'alex@inkwell.io', password: 'password' },
-        { id: 2, name: 'Sam Chen',    email: 'sam@inkwell.io',  password: 'password' },
+        { id: 1, name: 'Ram', email: 'ram123@gmail.com', password: 'password' },
+        { id: 2, name: 'Shyam',    email: 'shyam@gmail.com',  password: 'password' },
       ];
 
       const found = mockUsers.find(
@@ -58,7 +58,7 @@ export const registerUser = createAsyncThunk(
     try {
       await new Promise((r) => setTimeout(r, 600));
 
-      const taken = ['alex@inkwell.io', 'sam@inkwell.io'];
+      const taken = ['ram123@gmail.com', 'shyam@gmail.com'];
       if (taken.includes(credentials.email)) {
         throw new Error('Email is already registered');
       }

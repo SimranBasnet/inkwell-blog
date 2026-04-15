@@ -1,6 +1,7 @@
 
-const Pagination = ({ currentPage , totalPage , onPageChange }) => {
-    if (totalPage <= 1) return null;
+const Pagination = ({ currentPage , totalPagess , onPageChange }) => {
+
+    if (!totalPagess || totalPagess<= 1) return null;
 
 return (
     <div className = "pagination">
@@ -12,7 +13,7 @@ return (
              Prev
         </button>
 
-        {Array.from ({ length: totalPage  } , (_, i) => i + 1).map ((page) =>(
+        {Array.from ({ length: totalPagess  } , (_, i) => i + 1).map ((page) =>(
             <button
             key = {page}
             className = {`page-btn ${currentPage === page ? 'current' : ''}`}
@@ -25,7 +26,7 @@ return (
         <button
         className = 'page-btn'
         onClick={() => onPageChange (currentPage + 1)}
-        disabled = {currentPage === totalPages }
+        disabled = {currentPage === totalPagess }
         >
             Next 
         </button>

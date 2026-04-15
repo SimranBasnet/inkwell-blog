@@ -1,4 +1,4 @@
-// src/features/posts/postsSlice.js
+
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import {
   createPostAPI,
@@ -8,7 +8,7 @@ import {
   updatePostAPI,
 } from '../../services/postService';
 
-// ─── THUNKS ────────────────────────────────────────────────────────────────
+
 
 export const fetchPosts = createAsyncThunk(
   'posts/fetchPosts',
@@ -36,7 +36,7 @@ export const createPost = createAsyncThunk(
   'posts/createPost',
   async (postData, { rejectWithValue }) => {
     try {
-      return await createPostAPI(postData); // ✅ was: createPostAPI(id)
+      return await createPostAPI(postData);   
     } catch (err) {
       return rejectWithValue(err.message);
     }
@@ -47,7 +47,7 @@ export const updatePost = createAsyncThunk(
   'posts/updatePost',
   async (postData, { rejectWithValue }) => {
     try {
-      return await updatePostAPI(postData); // ✅ was: updatePostAPI(id)
+      return await updatePostAPI(postData); 
     } catch (err) {
       return rejectWithValue(err.message);
     }
@@ -66,7 +66,7 @@ export const deletePost = createAsyncThunk(
   }
 );
 
-// ─── SLICE ─────────────────────────────────────────────────────────────────
+
 
 const postsSlice = createSlice({
   name: 'posts',
@@ -76,18 +76,18 @@ const postsSlice = createSlice({
     loading:      false,
     saving:       false,
     error:        null,
-    successMsg:   null, // ✅ was: sucessMsg (typo)
+    successMsg:   null, 
   },
 
-  reducers: { // ✅ was: reducer (missing s)
+  reducers: { 
     clearPostError:    (state) => { state.error        = null; },
-    clearSuccessMsg:   (state) => { state.successMsg   = null; }, // ✅ was: missing = null
-    clearSelectedPost: (state) => { state.selectedPost = null; }, // ✅ was: missing = null
+    clearSuccessMsg:   (state) => { state.successMsg   = null; }, 
+    clearSelectedPost: (state) => { state.selectedPost = null; }, 
   },
 
   extraReducers: (builder) => {
 
-    // ── FETCH ALL ──
+  
     builder
       .addCase(fetchPosts.pending, (state) => {
         state.loading = true;
@@ -99,10 +99,10 @@ const postsSlice = createSlice({
       })
       .addCase(fetchPosts.rejected, (state, action) => {
         state.loading = false;
-        state.error   = action.payload; // ✅ was: state.posts = action.payload
+        state.error   = action.payload; 
       });
 
-    // ── FETCH ONE ──
+   
     builder
       .addCase(fetchPostById.pending, (state) => {
         state.loading      = true;
@@ -115,10 +115,10 @@ const postsSlice = createSlice({
       })
       .addCase(fetchPostById.rejected, (state, action) => {
         state.loading = false;
-        state.error   = action.payload; // ✅ was: state.selectedPost = action.payload
+        state.error   = action.payload; 
       });
 
-    // ── CREATE ──
+   
     builder
       .addCase(createPost.pending, (state) => {
         state.saving = true;
@@ -134,7 +134,7 @@ const postsSlice = createSlice({
         state.error  = action.payload;
       });
 
-    // ── UPDATE ──
+
     builder
       .addCase(updatePost.pending, (state) => {
         state.saving = true;
@@ -154,16 +154,15 @@ const postsSlice = createSlice({
 
     // ── DELETE ──
     builder
-      .addCase(deletePost.pending, (state) => {       // ✅ was: deletePost (no .pending)
+      .addCase(deletePost.pending, (state) => {      
         state.loading = true;
         state.error   = null;
       })
-      .addCase(deletePost.fulfilled, (state, action) => { // ✅ was: deletePost (no .fulfilled)
-        state.loading    = false;
+      .addCase(deletePost.fulfilled, (state, action) => { 
         state.posts      = state.posts.filter((p) => p.id !== action.payload);
         state.successMsg = 'Post deleted successfully';
       })
-      .addCase(deletePost.rejected, (state, action) => {  // ✅ was: deletePost (no .rejected)
+      .addCase(deletePost.rejected, (state, action) => {
         state.loading = false;
         state.error   = action.payload;
       });

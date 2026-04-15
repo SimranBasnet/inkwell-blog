@@ -70,7 +70,7 @@ const RegisterPage = () => {
 
 const styles = {
   page:   { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f2ede4', padding: '1rem' },
-  card:   { background: '#fff', border: '1px solid #ddd5c5', borderRadius: 16, padding: '2.5rem', width: '100%', maxWidth: 420, boxShadow: '0 8px 32px rgba(0,0,0,.1)' },
+  card:   { background: '#ffffff', border: '1px solid #ddd5c5', borderRadius: 16, padding: '2.5rem', width: '100%', maxWidth: 420, boxShadow: '0 8px 32px rgba(0,0,0,.1)' },
   logo:   { fontFamily: 'Georgia, serif', fontSize: '1.3rem', color: '#c0392b', marginBottom: '1rem' },
   title:  { fontFamily: 'Georgia, serif', fontSize: '1.9rem', marginBottom: '.25rem', color: '#1a1208' },
   sub:    { color: '#8a7a65', fontSize: '.9rem', marginBottom: '1.5rem' },
