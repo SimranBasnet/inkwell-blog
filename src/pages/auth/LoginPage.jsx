@@ -28,7 +28,7 @@ const LoginPage = () => {
         <h1 style={styles.title}>Welcome back</h1>
         <p style={styles.sub}>Sign in to continue writing and reading.</p>
 
-        {error && <div style={styles.alert}>{error}</div>}
+        {error && <div style={styles.alert}>{error}</div>}``
 
         <form onSubmit={handleSubmit} noValidate>
           <div style={styles.group}>

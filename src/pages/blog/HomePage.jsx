@@ -18,9 +18,9 @@ const HomePage = () => {
 
   const [search,      setSearch]      = useState('');
   const [activeTag,   setActiveTag]   = useState('All');
-  const [currentPage, setCurrentPage] = useState(1);        // ✅ Bug 3 fixed
+  const [currentPage, setCurrentPage] = useState(1);        
 
-  useEffect(() => { loadPosts(); }, [loadPosts]);            // ✅ Bug 4 fixed
+  useEffect(() => { loadPosts(); }, [loadPosts]);            
 
   useEffect(() => { setCurrentPage(1); }, [search, activeTag]);
 
@@ -28,8 +28,8 @@ const HomePage = () => {
     return posts.filter((p) => {
       const matchSearch =
         !search ||
-        p.title.toLowerCase().includes(search.toLowerCase()) ||  // ✅ Bug 2 fixed
-        p.body.toLowerCase().includes(search.toLowerCase());     // ✅ Bug 2 fixed
+        p.title.toLowerCase().includes(search.toLowerCase()) ||  
+        p.body.toLowerCase().includes(search.toLowerCase());     
 
       const matchTag =
         activeTag === 'All' || p.tags?.includes(activeTag);
@@ -38,7 +38,7 @@ const HomePage = () => {
     });
   }, [posts, search, activeTag]);
 
-  const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE); // ✅ Bug 1 fixed
+  const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE); 
   const paginated  = filtered.slice(
     (currentPage - 1) * POSTS_PER_PAGE,
     currentPage * POSTS_PER_PAGE

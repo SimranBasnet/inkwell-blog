@@ -69,19 +69,111 @@ const RegisterPage = () => {
 };
 
 const styles = {
-  page:   { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f2ede4', padding: '1rem' },
-  card:   { background: '#ffffff', border: '1px solid #ddd5c5', borderRadius: 16, padding: '2.5rem', width: '100%', maxWidth: 420, boxShadow: '0 8px 32px rgba(0,0,0,.1)' },
-  logo:   { fontFamily: 'Georgia, serif', fontSize: '1.3rem', color: '#c0392b', marginBottom: '1rem' },
-  title:  { fontFamily: 'Georgia, serif', fontSize: '1.9rem', marginBottom: '.25rem', color: '#1a1208' },
-  sub:    { color: '#8a7a65', fontSize: '.9rem', marginBottom: '1.5rem' },
-  alert:  { background: '#fdecea', color: '#b71c1c', border: '1px solid #f5c6c6', borderRadius: 8, padding: '.75rem 1rem', fontSize: '.85rem', marginBottom: '1rem' },
-  group:  { marginBottom: '1rem' },
-  label:  { display: 'block', fontSize: '.78rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.06em', color: '#8a7a65', marginBottom: '.35rem' },
-  input:  { width: '100%', padding: '.65rem .85rem', border: '1.5px solid #ddd5c5', borderRadius: 8, fontSize: '.93rem', fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' },
-  error:  { color: '#e74c3c', fontSize: '.78rem', marginTop: '.3rem', display: 'block' },
-  btn:    { width: '100%', padding: '.7rem', background: '#1a1208', color: '#fff', border: 'none', borderRadius: 8, fontSize: '.93rem', fontWeight: 600, cursor: 'pointer', marginTop: '.5rem' },
-  footer: { textAlign: 'center', marginTop: '1.25rem', fontSize: '.85rem', color: '#8a7a65' },
-  link:   { color: '#c0392b', fontWeight: 600, textDecoration: 'none' },
+  page: { 
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: '#f2ede4',
+      padding: '1rem'
+   },
+
+  card: {
+      background: '#ffffff',
+      border: '1px solid #ddd5c5',
+      borderRadius: 16, padding: '2.5rem', 
+      width: '100%',
+      maxWidth: 420,
+      boxShadow: '0 8px 32px rgba(0,0,0,.1)' 
+    },
+
+  logo: { 
+    fontFamily: 'Georgia, serif',
+     fontSize: '1.3rem', 
+     color: '#c0392b',
+      marginBottom: '1rem'
+     },
+
+  title:  {
+     fontFamily: 'Georgia, serif', 
+     fontSize: '1.9rem', 
+     marginBottom: '.25rem', 
+     color: '#1a1208'
+     },
+
+  sub:    { 
+    color: '#8a7a65', 
+    fontSize: '.9rem',
+     marginBottom: '1.5rem' 
+    },
+
+  alert:  {
+     background: '#fdecea', 
+     color: '#b71c1c', 
+     border: '1px solid #f5c6c6',
+      borderRadius: 8, 
+      padding: '.75rem 1rem', 
+      fontSize: '.85rem', 
+      marginBottom: '1rem'
+     },
+
+  group:  {
+     marginBottom: '1rem' 
+    },
+
+  label:  {
+     display: 'block', 
+     fontSize: '.78rem', 
+     fontWeight: 600, 
+     textTransform: 'uppercase', 
+     letterSpacing: '.06em', 
+     color: '#8a7a65', 
+     marginBottom: '.35rem' 
+    },
+
+  input:  { 
+    width: '100%',
+     padding: '.65rem .85rem', 
+     border: '1.5px solid #ddd5c5', 
+     borderRadius: 8, 
+     fontSize: '.93rem', 
+     fontFamily: 'inherit', 
+     outline: 'none', 
+     boxSizing: 'border-box' 
+    },
+
+  error:  { 
+    color: '#e74c3c', 
+    fontSize: '.78rem', 
+    marginTop: '.3rem', 
+    display: 'block' 
+  },
+
+  btn:    {
+     width: '100%', 
+     padding: '.7rem', 
+     background: '#1a1208', 
+     color: '#fff', 
+     border: 'none', 
+     borderRadius: 8, 
+     fontSize: '.93rem', 
+     fontWeight: 600, 
+     cursor: 'pointer', 
+     marginTop: '.5rem' 
+    },
+
+  footer: { 
+    textAlign: 'center', 
+    marginTop: '1.25rem', 
+    fontSize: '.85rem', 
+    color: '#8a7a65' 
+  },
+
+  link:   { 
+    color: '#c0392b', 
+    fontWeight: 600, 
+    textDecoration: 'none' 
+  },
 };
 
 export default RegisterPage;    

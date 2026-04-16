@@ -25,7 +25,7 @@ const usePosts = () => {
     );
 
     const addPost = useCallback (
-        (id) => dispatch (createPost (postData)),
+        (postData) => dispatch (createPost (postData)),
         [dispatch]
     );
 

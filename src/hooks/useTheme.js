@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-const THEME_KEY = 'inkewll_theme';
+const THEME_KEY = 'inkwell_theme';
 
 const useTheme = () => {
     const [isDark , setIsDark] = useState(

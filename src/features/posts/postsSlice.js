@@ -87,7 +87,7 @@ const postsSlice = createSlice({
 
   extraReducers: (builder) => {
 
-  
+    //fetch post
     builder
       .addCase(fetchPosts.pending, (state) => {
         state.loading = true;
@@ -102,7 +102,7 @@ const postsSlice = createSlice({
         state.error   = action.payload; 
       });
 
-   
+    //fetch post by id
     builder
       .addCase(fetchPostById.pending, (state) => {
         state.loading      = true;
@@ -118,7 +118,7 @@ const postsSlice = createSlice({
         state.error   = action.payload; 
       });
 
-   
+    //createpost
     builder
       .addCase(createPost.pending, (state) => {
         state.saving = true;
@@ -134,7 +134,7 @@ const postsSlice = createSlice({
         state.error  = action.payload;
       });
 
-
+    // update
     builder
       .addCase(updatePost.pending, (state) => {
         state.saving = true;
@@ -152,7 +152,7 @@ const postsSlice = createSlice({
         state.error  = action.payload;
       });
 
-    // ── DELETE ──
+    // DELETE 
     builder
       .addCase(deletePost.pending, (state) => {      
         state.loading = true;

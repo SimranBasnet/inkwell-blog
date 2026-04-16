@@ -1,2 +1,229 @@
-const EditorPage = () => <div>Editor</div>;
-export default EditorPage;
+
+    import { useEffect, useState } from 'react';
+    import { useParams, useNavigate } from 'react-router-dom';
+    import usePosts  from '../../hooks/usePosts';
+    import useAuth   from '../../hooks/useAuth';
+    import useForm   from '../../hooks/useForm';
+    import PostEditor from '../../components/posts/PostEditor';
+    import Loader     from '../../components/common/Loader';
+    import Alert      from '../../components/common/Alert';
+    import { postSchema } from '../../utils/validators';
+    import ROUTES from '../../routes/routePaths';
+
+    const EditorPage = () => {
+    const { id }       = useParams();        
+    const navigate     = useNavigate();
+    const { user }     = useAuth();
+    const {
+        posts,
+        selectedPost,
+        loading,
+        saving,
+        error,
+        successMsg,
+        loadPostById,
+        addPost,
+        editPost,
+        clearError,
+        clearSuccess,
+        clearSelected,
+    } = usePosts();
+
+    const isEditMode = Boolean(id);
+
+    const [selectedTags, setSelectedTags]   = useState([]);
+    const [tagError,     setTagError]       = useState('');
+    const [localSuccess, setLocalSuccess]   = useState('');
+
+    const form = useForm(
+        { title: '', body: '' },
+        postSchema
+    );
+
+    // On mount: load post if editing 
+    useEffect(() => {
+        clearError();
+        clearSuccess();
+
+        if (isEditMode) {
+        
+            // Try to find in already-loaded posts first 
+        const cached = posts.find((p) => p.id === Number(id));
+        if (cached) {
+            form.setAllValues({ title: cached.title, body: cached.body });
+            setSelectedTags(cached.tags || []);
+        } else {
+            loadPostById(id);
+        }
+        }
+
+        return () => clearSelected();
+    }, [id]);
+
+    //Populate form when selectedPost arrives from API 
+    useEffect(() => {
+        if (isEditMode && selectedPost) {
+        form.setAllValues({ title: selectedPost.title, body: selectedPost.body });
+        setSelectedTags(selectedPost.tags || []);
+        }
+    }, [selectedPost]);
+
+    // Tag toggle
+    const handleTagToggle = (tag) => {
+        setTagError('');
+        setSelectedTags((prev) =>
+        prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+        );
+    };
+
+    // Submit
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        const isValid = await form.validate();
+
+        if (selectedTags.length === 0) {
+        setTagError('Please select at least one tag.');
+        return;
+        }
+
+        if (!isValid) return;
+
+        const payload = {
+        title:      form.values.title.trim(),
+        body:       form.values.body.trim(),
+        tags:       selectedTags,
+        userId:     user.id,
+        authorName: user.name,
+        };
+
+        if (isEditMode) {
+        const existing = selectedPost ||
+            posts.find((p) => p.id === Number(id));
+        const result = await editPost({ ...existing, ...payload });
+        if (editPost.fulfilled.match(result)) {
+            setLocalSuccess('Post updated successfully!');
+            setTimeout(() => navigate(ROUTES.DASHBOARD), 1200);
+        }
+        } else {
+        const result = await addPost(payload);
+        if (createPost.fulfilled.match(result)) {
+            setLocalSuccess('Post published!');
+            setTimeout(() => navigate(ROUTES.DASHBOARD), 1200);
+        }
+        }
+    };
+
+    //  only owner can edit 
+    useEffect(() => {
+        if (isEditMode && selectedPost && user) {
+        if (selectedPost.userId !== user.id) {
+            navigate(ROUTES.HOME);
+        }
+        }
+    }, [selectedPost, user]);
+
+    //  Loading state (edit mode fetching post)
+    if (isEditMode && loading && !selectedPost) {
+        return (
+        <div className="page-md">
+            <Loader text="Loading post…" />
+        </div>
+        );
+    }
+
+    return (
+        <div className="page-md">
+
+        {/* Header */}
+        <button
+            className="back-link"
+            onClick={() => navigate(ROUTES.DASHBOARD)}
+        >
+            ← Back to dashboard
+        </button>
+
+        <div style={styles.pageHeader}>
+            <h1 style={styles.h1}>
+            {isEditMode ? 'Edit post' : 'New post'}
+            </h1>
+            <p style={styles.sub}>
+            {isEditMode
+                ? 'Update your story below.'
+                : 'Share your ideas with the world.'}
+            </p>
+        </div>
+
+        {/* Alerts */}
+        {error        && <Alert type="error">{error}</Alert>}
+        {localSuccess && <Alert type="success">{localSuccess}</Alert>}
+        {tagError     && <Alert type="error">{tagError}</Alert>}
+
+        {/* Form */}
+        <form onSubmit={handleSubmit} noValidate>
+            <PostEditor
+            values={form.values}
+            errors={form.errors}
+            touched={form.touched}
+            handleChange={form.handleChange}
+            handleBlur={form.handleBlur}
+            setValue={form.setValue}
+            selectedTags={selectedTags}
+            onTagToggle={handleTagToggle}
+            />
+
+            {/* Action buttons */}
+            <div style={styles.actions}>
+            <button
+                type="button"
+                className="btn btn-outline"
+                onClick={() => navigate(ROUTES.DASHBOARD)}
+                disabled={saving}
+            >
+                Cancel
+            </button>
+
+            <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={saving}
+            >
+                {saving
+                ? (isEditMode ? 'Saving…' : 'Publishing…')
+                : (isEditMode ? 'Update post' : 'Publish post')}
+            </button>
+            </div>
+        </form>
+
+        </div>
+    );
+    };
+
+    
+    import { createPost } from '../../features/posts/postsSlice';
+
+    const styles = {
+    pageHeader: {
+        marginBottom: '1.75rem',
+    },
+    h1: {
+        fontFamily: "'Playfair Display', serif",
+        fontSize:   '2rem',
+        color:      'var(--ink)',
+    },
+    sub: {
+        color:     'var(--ink-3)',
+        fontSize:  '.88rem',
+        marginTop: '.25rem',
+    },
+    actions: {
+        display:        'flex',
+        gap:            '.75rem',
+        justifyContent: 'flex-end',
+        marginTop:      '1.5rem',
+        paddingTop:     '1.25rem',
+        borderTop:      '1px solid var(--border)',
+    },
+    };
+
+    export default EditorPage;

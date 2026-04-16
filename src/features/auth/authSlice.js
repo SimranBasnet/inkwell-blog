@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { TOKEN_KEY, USER_KEY } from '../../utils/constants';
 
-// ─── HELPERS ───────────────────────────────────────────────
+// HELPERS 
 const loadFromStorage = () => {
   try {
     const token = localStorage.getItem(TOKEN_KEY);
@@ -22,7 +22,7 @@ const clearStorage = () => {
   localStorage.removeItem(USER_KEY);
 };
 
-// ─── THUNKS ────────────────────────────────────────────────
+// THUNKS 
 export const loginUser = createAsyncThunk(
   'auth/loginUser',
   async (credentials, { rejectWithValue }) => {
@@ -42,7 +42,7 @@ export const loginUser = createAsyncThunk(
 
       const { password: _removed, ...user } = found;
       const token =
-        'eyJhbGciOiJIUzI1NiJ9.' +
+        '194c8a72fff4ac159980e7480cc46f3246f7aee50080860d24f7cb860994928a.' +
         btoa(JSON.stringify({ sub: user.id, name: user.name, exp: Date.now() + 86400000 }));
 
       return { user, token };
@@ -65,7 +65,7 @@ export const registerUser = createAsyncThunk(
 
       const user  = { id: Date.now(), name: credentials.name, email: credentials.email };
       const token =
-        'eyJhbGciOiJIUzI1NiJ9.' +
+        '194c8a72fff4ac159980e7480cc46f3246f7aee50080860d24f7cb860994928a.' +
         btoa(JSON.stringify({ sub: user.id, name: user.name, exp: Date.now() + 86400000 }));
 
       return { user, token };
@@ -83,7 +83,7 @@ export const logoutUser = createAsyncThunk(
   }
 );
 
-// ─── SLICE ─────────────────────────────────────────────────
+//SLICE
 const { token, user } = loadFromStorage();
 
 const authSlice = createSlice({

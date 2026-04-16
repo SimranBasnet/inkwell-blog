@@ -9,7 +9,7 @@ const useForm = (initialValues, validationSchema) => {
     const { name, value } = e.target;
     setValues((prev) => ({ ...prev, [name]: value }));
 
-    if (validationSchema) {
+    if (touched[name] && validationSchema) {
       validationSchema
         .validateAt(name, { ...values, [name]: value })
         .then(() => setErrors((prev) => ({ ...prev, [name]: '' })))
@@ -58,6 +58,12 @@ const useForm = (initialValues, validationSchema) => {
     setValues((prev) => ({ ...prev, [name]: value }));
   };
 
+  const setAllValues = (newValues) => {
+    setValues(newValues);
+    setErrors({});
+    setTouched({});
+  };
+  
   return {
     values,
     errors,

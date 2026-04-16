@@ -23,3 +23,14 @@ export const registerSchema = Yup.object({
     .oneOf([Yup.ref('password')], 'Passwords do not match')
     .required('Please confirm your password'),
 });
+
+export const postSchema = Yup.object({
+  title: Yup.string()
+    .min (5, 'Title must be atleast 5 characters')
+    .max (120 , 'Title must be under 120 characters')
+    .required('Title is required'),
+
+  body : Yup.string ()
+    .min(50, 'Body must contain atleast 50 characters')
+    .required('Content is required'),
+});
