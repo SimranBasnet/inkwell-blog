@@ -5,13 +5,16 @@ import usePosts from "../../hooks/usePosts";
 import { POSTS_PER_PAGE , TAGS} from "../../utils/constants";
 import PostCard from '../../components/posts/PostCard';
 import Loader from '../../components/common/Loader'
-import Alert from '../../components/common/Alert';
+import Toast from "../../components/common/Toast";
 import Pagination from '../../components/common/Pagination';
 import DeleteModal from '../../components/common/DeleteModal';
 import { formatViews } from "../../utils/formatters";
 import ROUTES from "../../routes/routePaths";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const DashboardPage = () => {
+    usePageTitle('DashBoard');
+
     const navigate = useNavigate();
     const {user} = useAuth();
     const {
@@ -153,8 +156,11 @@ const DashboardPage = () => {
         </div>
 
         {/*Alerts*/}
-        {error && <Alert type="error">{error}</Alert>}
-        {successMsg && <Alert type="success">{successMsg}</Alert>}
+        <Toast 
+            message = {successMsg}
+            type = "success"
+            onClose = {clearSuccess}
+        />
 
         {/*Tabs*/}
         <div className="tabs">

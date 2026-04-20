@@ -32,7 +32,7 @@ const  SEED_POST = [
     tags: ['Life', 'Health'], createdAt: '2025-12-30', views: 687, readTime: 4,
   },
   {
-    id: 6, userId: 2,author: 'Krishna',
+    id: 6, userId: 2,authorName: 'Krishna',
     title: 'The Renaissance of Analog in a Digital Age',
     body:  'Vinyl records are outselling CDs. Film photography is experiencing a revival among Gen Z. Fountain pens appear in boardrooms.\n\nPsychologists point to a concept called "friction benefit" — the idea that difficulty and imperfection in a process can enhance meaning and satisfaction.',
     tags: ['Culture', 'Life'], createdAt: '2025-12-05', views: 1563, readTime: 5,
@@ -48,7 +48,7 @@ export  const getPostAPI = async () => {
 
 export const getPostByIdAPI = async (id) => {
     await new Promise ((r) => setTimeout(r,300));
-    const post = localPosts.find((p) => p.id === number(id));
+    const post = localPosts.find((p) => p.id === Number(id));
     return { ...post };
 };
 
@@ -57,9 +57,9 @@ export const createPostAPI = async (postData) => {
     const newPost = {
         ...postData,
         id: Date.now(),
-        createdAt : new Data().toISOString().split('T')[0],
+        createdAt : new Date().toISOString().split('T')[0],
         views: 0,
-        readTime: Math.max(1, Math.ceil(postDate.body.split(' ').length / 200)),
+        readTime: Math.max(1, Math.ceil(postData.body.split(' ').length / 200)),
     };
 
     localPosts = [newPost, ...localPosts];

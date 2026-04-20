@@ -13,10 +13,10 @@ return (
              Prev
         </button>
 
-        {Array.from ({ length: totalPages  } , (_, i) => i + 1).map ((page) =>(
+        {Array.from ({ length: totalPages  } , (_, i) => i + 1).map ((page) =>(     //creates [1,2,3,...]  array
             <button
             key = {page}
-            className = {`page-btn ${currentPage === page ? 'current' : ''}`}
+            className = {`page-btn ${currentPage === page ? 'current' : ''}`}  
             onClick={() => onPageChange(page)}
             >
                 {page}
@@ -34,4 +34,4 @@ return (
 );
 };
 
-export default Pagination;
+export default Pagination; 

@@ -10,8 +10,12 @@ import TagBadge from "../../components/common/TagBadge";
 import { TAGS, POSTS_PER_PAGE } from '../../utils/constants';
 import { formatViews } from '../../utils/formatters';
 import ROUTES from "../../routes/routePaths";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const HomePage = () => {
+
+  usePageTitle('Home');
+  
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const { posts, loading, error, loadPosts } = usePosts();
@@ -174,6 +178,7 @@ const HomePage = () => {
         totalPages={totalPages}
         onPageChange={setCurrentPage}
       />
+
 
     </div>
   );

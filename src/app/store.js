@@ -2,10 +2,10 @@ import { configureStore} from '@reduxjs/toolkit';
 import authReducer from '../features/auth/authSlice';
 import postsReducer from '../features/posts/postsSlice';
 
-const store = configureStore ({
+const store = configureStore ({  // defines a root reducer object combining slice into state shape
     reducer: {
         auth: authReducer,
-        posts: postsReducer,
+        posts: postsReducer,    // manage posts stete (CRUD operations)
     },   
 });
 

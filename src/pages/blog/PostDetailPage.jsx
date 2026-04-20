@@ -7,8 +7,11 @@ import Loader from "../../components/common/Loader";
 import Alert from "../../components/common/Alert";
 import PostDetail from '../../pages/blog/PostDetail';
 import DeletedModal from '../../components/common/DeleteModal'
+import usePageTitle from "../../hooks/usePageTitle";
 
 const PostDetailPage = () => {
+    usePageTitle(selectedPost?.title || 'Post');
+
     const { id } = useParams ();
     const navigate = useNavigate();
     const { auth } = useAuth();

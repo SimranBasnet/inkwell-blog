@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   loginUser,
   registerUser,
@@ -11,6 +11,7 @@ import ROUTES from '../routes/routePaths';
 const useAuth = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { user, token, loading, error, isAuthenticated } = useSelector(
     (state) => state.auth
@@ -19,7 +20,9 @@ const useAuth = () => {
   const login = async (credentials) => {
     const result = await dispatch(loginUser(credentials));
     if (loginUser.fulfilled.match(result)) {
-      navigate(ROUTES.DASHBOARD);
+
+      const redirectTo = 
+      location.state?.from || ROUTES.DASHBOARD;
       return { success: true };
     }
     return { success: false, error: result.payload };

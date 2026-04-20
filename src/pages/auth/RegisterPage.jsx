@@ -4,13 +4,16 @@ import useAuth from '../../hooks/useAuth';
 import useForm from '../../hooks/useForm';
 import { registerSchema } from '../../utils/validators';
 import ROUTES from '../../routes/routePaths';
+import usePageTitle from '../../hooks/usePageTitle';
 
 const RegisterPage = () => {
+  usePageTitle('Create account');
+  
   const { register, loading, error, clearError } = useAuth();
   const { values, errors, touched, handleChange, handleBlur, validate } =
-    useForm({ name: '', email: '', password: '', confirmPassword: '' }, registerSchema);
+    useForm({ name: '', email: '', password: '', confirmPassword: '' }, registerSchema);  //handles state/values validation via registerSchema
 
-  useEffect(() => { clearError(); }, []);
+  useEffect(() => { clearError(); }, []);   //on page load
 
   const handleSubmit = async (e) => {
     e.preventDefault();

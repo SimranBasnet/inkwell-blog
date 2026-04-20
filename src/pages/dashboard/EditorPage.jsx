@@ -6,14 +6,20 @@
     import useForm   from '../../hooks/useForm';
     import PostEditor from '../../components/posts/PostEditor';
     import Loader     from '../../components/common/Loader';
-    import Alert      from '../../components/common/Alert';
+    import Toast from '../../components/common/Toast';
     import { postSchema } from '../../utils/validators';
     import ROUTES from '../../routes/routePaths';
+    import usePageTitle from '../../hooks/usePageTitle';
 
     const EditorPage = () => {
-    const { id }       = useParams();        
-    const navigate     = useNavigate();
-    const { user }     = useAuth();
+        const { id }       = useParams();        
+        const navigate     = useNavigate();
+        const { user }     = useAuth();
+
+        const isEditMode = Boolean(id);
+
+        usePageTitle(isEditMode? 'Edit post' : 'New post');
+
     const {
         posts,
         selectedPost,
@@ -28,8 +34,6 @@
         clearSuccess,
         clearSelected,
     } = usePosts();
-
-    const isEditMode = Boolean(id);
 
     const [selectedTags, setSelectedTags]   = useState([]);
     const [tagError,     setTagError]       = useState('');
@@ -47,7 +51,6 @@
 
         if (isEditMode) {
         
-            // Try to find in already-loaded posts first 
         const cached = posts.find((p) => p.id === Number(id));
         if (cached) {
             form.setAllValues({ title: cached.title, body: cached.body });
@@ -67,6 +70,15 @@
         setSelectedTags(selectedPost.tags || []);
         }
     }, [selectedPost]);
+
+       //  only owner can edit 
+    useEffect(() => {
+        if (isEditMode && selectedPost && user) {
+        if (selectedPost.userId !== user.id) {
+            navigate(ROUTES.HOME);
+        }
+        }
+    }, [selectedPost, user]);
 
     // Tag toggle
     const handleTagToggle = (tag) => {
@@ -101,29 +113,20 @@
         const existing = selectedPost ||
             posts.find((p) => p.id === Number(id));
         const result = await editPost({ ...existing, ...payload });
-        if (editPost.fulfilled.match(result)) {
+        if (result && !result.error) {
             setLocalSuccess('Post updated successfully!');
             setTimeout(() => navigate(ROUTES.DASHBOARD), 1200);
         }
         } else {
         const result = await addPost(payload);
-        if (createPost.fulfilled.match(result)) {
+        if (result && !result.error) {
             setLocalSuccess('Post published!');
             setTimeout(() => navigate(ROUTES.DASHBOARD), 1200);
         }
         }
     };
 
-    //  only owner can edit 
-    useEffect(() => {
-        if (isEditMode && selectedPost && user) {
-        if (selectedPost.userId !== user.id) {
-            navigate(ROUTES.HOME);
-        }
-        }
-    }, [selectedPost, user]);
-
-    //  Loading state (edit mode fetching post)
+      //  Loading state (edit mode fetching post)
     if (isEditMode && loading && !selectedPost) {
         return (
         <div className="page-md">
@@ -132,76 +135,80 @@
         );
     }
 
-    return (
+         return (
         <div className="page-md">
 
-        {/* Header */}
-        <button
-            className="back-link"
-            onClick={() => navigate(ROUTES.DASHBOARD)}
-        >
-            ← Back to dashboard
-        </button>
+            {/* Header */}
+            <button
+                className="back-link"
+                onClick={() => navigate(ROUTES.DASHBOARD)}
+            >
+                ← Back to dashboard
+            </button>
 
-        <div style={styles.pageHeader}>
-            <h1 style={styles.h1}>
-            {isEditMode ? 'Edit post' : 'New post'}
-            </h1>
-            <p style={styles.sub}>
-            {isEditMode
-                ? 'Update your story below.'
-                : 'Share your ideas with the world.'}
-            </p>
-        </div>
+            <div style={styles.pageHeader}>
+                <h1 style={styles.h1}>
+                    {isEditMode ? 'Edit post' : 'New post'}
+                </h1>
+                <p style={styles.sub}>
+                    {isEditMode
+                        ? 'Update your story below.'
+                        : 'Share your ideas with the world.'}
+                </p>
+            </div>
 
-        {/* Alerts */}
-        {error        && <Alert type="error">{error}</Alert>}
-        {localSuccess && <Alert type="success">{localSuccess}</Alert>}
-        {tagError     && <Alert type="error">{tagError}</Alert>}
-
-        {/* Form */}
-        <form onSubmit={handleSubmit} noValidate>
-            <PostEditor
-            values={form.values}
-            errors={form.errors}
-            touched={form.touched}
-            handleChange={form.handleChange}
-            handleBlur={form.handleBlur}
-            setValue={form.setValue}
-            selectedTags={selectedTags}
-            onTagToggle={handleTagToggle}
+            {/* Alerts */}
+            <Toast
+                message={localSuccess}
+                type="success"
+                onClose={() => setLocalSuccess('')}
+            />
+            <Toast
+                message={error}
+                type="error"
+                onClose={clearError}
             />
 
-            {/* Action buttons */}
-            <div style={styles.actions}>
-            <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() => navigate(ROUTES.DASHBOARD)}
-                disabled={saving}
-            >
-                Cancel
-            </button>
+            {/* Form */}
+            <form onSubmit={handleSubmit} noValidate>
+                <PostEditor
+                    values={form.values}
+                    errors={form.errors}
+                    touched={form.touched}
+                    handleChange={form.handleChange}
+                    handleBlur={form.handleBlur}
+                    setValue={form.setValue}
+                    selectedTags={selectedTags}
+                    onTagToggle={handleTagToggle}
+                    tagError={tagError}
+                />
 
-            <button
-                type="submit"
-                className="btn btn-primary"
-                disabled={saving}
-            >
-                {saving
-                ? (isEditMode ? 'Saving…' : 'Publishing…')
-                : (isEditMode ? 'Update post' : 'Publish post')}
-            </button>
-            </div>
-        </form>
+                {/* Action buttons */}
+                <div style={styles.actions}>
+                    <button
+                        type="button"
+                        className="btn btn-outline"
+                        onClick={() => navigate(ROUTES.DASHBOARD)}
+                        disabled={saving}
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        className="btn btn-primary"
+                        disabled={saving}
+                    >
+                        {saving
+                            ? (isEditMode ? 'Saving…'     : 'Publishing…')
+                            : (isEditMode ? 'Update post' : 'Publish post')}
+                    </button>
+                </div>
+            </form>
 
         </div>
     );
-    };
-
-    
-    import { createPost } from '../../features/posts/postsSlice';
-
+};
     const styles = {
     pageHeader: {
         marginBottom: '1.75rem',

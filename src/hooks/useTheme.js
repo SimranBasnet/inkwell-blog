@@ -17,4 +17,4 @@ const useTheme = () => {
     return { isDark , toggleTheme};
 };
 
-export default useTheme;
+export { useTheme as default} from '../context/ThemeContext';

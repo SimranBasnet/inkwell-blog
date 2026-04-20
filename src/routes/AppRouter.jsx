@@ -8,9 +8,12 @@ import HomePage       from '../pages/blog/HomePage';
 import PostDetailPage from '../pages/blog/PostDetailPage';
 import DashboardPage  from '../pages/dashboard/DashboardPage';
 import EditorPage     from '../pages/dashboard/EditorPage';
+import NotFoundPage from '../pages/NotFoundPage';
+import ScrollToTop from '../components/common/ScrollToTop';
 
 const AppRouter = () => (
   <BrowserRouter>
+  <ScrollToTop/>
   <Nav />
     <Routes>
       <Route path={ROUTES.HOME}        element={<HomePage />} />
@@ -21,6 +24,7 @@ const AppRouter = () => (
         <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
         <Route path={ROUTES.NEW_POST}  element={<EditorPage />} />
         <Route path={ROUTES.EDIT_POST} element={<EditorPage />} />
+        <Route path = '*' element = {<NotFoundPage/>}/>
       </Route>
     </Routes>
   </BrowserRouter>
