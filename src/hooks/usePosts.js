@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux"
-import { clearPostError, clearSelectedPost, clearSuccessMsg, createPost, deletePost, fetchPostById, fetchPosts, updatePost } from "../features/posts/postsSlice";
+import { clearPostError, clearSelectedPost, clearSuccessMsg, createPost, deletePost, fetchPostById, fetchPosts, incrementViews, updatePost } from "../features/posts/postsSlice";
 
 const usePosts = () => {
     const dispatch = useDispatch();  
@@ -34,6 +34,11 @@ const usePosts = () => {
         [dispatch]
     );
 
+    const incrementView = useCallback (
+        (id) => dispatch (incrementViews (id)),
+        [dispatch]
+    );
+
     const removePost = useCallback (
         (id) => dispatch (deletePost (id)),
         [dispatch]
@@ -54,6 +59,7 @@ const usePosts = () => {
         loadPostById,
         addPost,
         editPost,
+        incrementView,
         removePost,
         clearError,
         clearSuccess,

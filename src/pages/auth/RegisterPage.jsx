@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import useForm from '../../hooks/useForm';
@@ -8,6 +8,8 @@ import usePageTitle from '../../hooks/usePageTitle';
 
 const RegisterPage = () => {
   usePageTitle('Create account');
+
+  const [showPassword , setShowPassword ] = useState(false);
   
   const { register, loading, error, clearError } = useAuth();
   const { values, errors, touched, handleChange, handleBlur, validate } =
@@ -44,15 +46,26 @@ const RegisterPage = () => {
               <label style={styles.label}>{f.label}</label>
               <input
                 style={styles.input}
-                type={f.type}
+                type={f.name === 'password' || f.name === 'confirmPassword' ? (showPassword ? 'text' : 'password') : f.type}
                 name={f.name}
                 value={values[f.name]}
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder={f.placeholder}
               />
+
               {touched[f.name] && errors[f.name] && (
                 <span style={styles.error}>{errors[f.name]}</span>
+              )}
+              {(f.name === 'password' || f.name === 'confirmPassword') && (
+                <div style={{display : 'flex', justifyContent :'flex-end' , marginTop : '.3rem'}}>
+                  <span
+                    style={{fontSize: '.75rem' , cursor  :'pointer' , color :'#c0392b'}}
+                    onClick={() => setShowPassword(prev => !prev)}
+                  >
+                    {showPassword ? 'Hide' : 'Show'} password
+                  </span>
+                </div>
               )}
             </div>
           ))}

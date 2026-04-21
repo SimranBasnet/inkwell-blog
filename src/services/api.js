@@ -4,7 +4,7 @@ import {TOKEN_KEY} from '../utils/constants';
 const api = axios.create ({
     baseURL: import.meta.env.VITE_API_BASE_URL,
     header: {
-        'Contenr-Type': 'application/json',
+        'Content-Type': 'application/json',
     },
 });
 

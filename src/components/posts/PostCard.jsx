@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import usePosts from '../../hooks/usePosts';
 import TagBadge from '../common/TagBadge';
 import { formatDate , truncate , calcReadTime , formatViews } from '../../utils/formatters';
 import ROUTES from '../../routes/routePaths';
@@ -11,11 +12,13 @@ const PostCard =  ({
                 onDelete,
 }) => {
     const navigate = useNavigate();
+    
     const isOwner = currentUser && post .userId === currentUser.id;
     const coverLetter = post.title?.charAt(0).toUpperCase(); 
     
-    const goToDetail = () =>
-        navigate (ROUTES.POST_DETAIL.replace('id:' , post.id));
+    const goToDetail = () => {
+        navigate(ROUTES.POST_DETAIL.replace(':id', post.id));
+    };
 
     return (
         <div style={styles.cards} className="post-card-hover">

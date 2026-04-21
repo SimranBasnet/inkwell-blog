@@ -7,6 +7,7 @@ import {
   getPostByIdAPI,
   updatePostAPI,
 } from '../../services/postService';
+import { incrementViewsAPI } from "../../services/postService";
 
 
 
@@ -53,6 +54,13 @@ export const updatePost = createAsyncThunk(
     }
   }
 );
+
+export const incrementViews = createAsyncThunk(
+  'posts/incrementViews',
+    async (id) => {
+  const updatedPost = await incrementViewsAPI(id);
+  return updatedPost;
+});
 
 export const deletePost = createAsyncThunk(
   'posts/deletePost',
@@ -162,9 +170,27 @@ const postsSlice = createSlice({
         state.posts      = state.posts.filter((p) => p.id !== action.payload);
         state.successMsg = 'Post deleted successfully';
       })
+  
       .addCase(deletePost.rejected, (state, action) => {
         state.loading = false;
         state.error   = action.payload;
+      });
+
+    builder
+          .addCase(incrementViews.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(incrementViews.fulfilled, (state, action) => {
+        state.loading = false;
+        if (action.payload) {
+          state.selectedPost = action.payload;
+          state.posts = state.posts.map(p => p.id === action.payload.id ? action.payload : p);
+        }
+      })
+      .addCase(incrementViews.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
       });
   },
 });

@@ -1,16 +1,16 @@
 import { useNavigate, useParams } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
 import usePosts from "../../hooks/usePosts";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ROUTES from "../../routes/routePaths";
 import Loader from "../../components/common/Loader";
 import Alert from "../../components/common/Alert";
 import PostDetail from '../../pages/blog/PostDetail';
 import DeletedModal from '../../components/common/DeleteModal'
 import usePageTitle from "../../hooks/usePageTitle";
-
+  
 const PostDetailPage = () => {
-    usePageTitle(selectedPost?.title || 'Post');
+    usePageTitle('Post');
 
     const { id } = useParams ();
     const navigate = useNavigate();
@@ -22,16 +22,25 @@ const PostDetailPage = () => {
         loadPostById,
         removePost,
         clearSelected,
+        incrementView,
     } = usePosts ();
 
     const [deletedTarget , setDeletedTarget] = useState(null);
     const [deleting , setDeleting] = useState(false);
+    const hasIncremented = useRef(false);
 
-    useEffect (() => {
+    useEffect(() => {
         loadPostById(id);
-        return () => clearSelected();
-    } , [id]);
 
+        if(!hasIncremented.current){
+            hasIncremented.current = true;
+            incrementView(id);
+        }
+
+        return () => 
+            clearSelected();
+    }, [id]);
+        
     const handleDelete = async () => {
         if (! deletedTarget) return;
         setDeleting (true);
