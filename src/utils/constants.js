@@ -1,15 +1,15 @@
-export const TAGS = [ 'Tech' , 'Life' , 'Travel' , 'Science' , 'Culture' , 'Health'];
+export const TAGS = [ 'Tech' , 'Life' , 'Travel' , 'Science' , 'Culture' , 'Health'];  //Tag System
 
-export const POSTS_PER_PAGE = 6;
+export const POSTS_PER_PAGE = 6;  //pagination
 
-export const TOKEN_KEY = 'inkwell_token';
-export const USER_KEY = 'inkwell_user';
+export const TOKEN_KEY = 'inkwell_token'; //JWT token
+export const USER_KEY = 'inkwell_user';  // User object {id, name , email}
 
 export const TAG_color = {
     Tech: {
         bg: '#e3f7f0' , 
         color: '#057a55'
-    },
+    }, 
 
     Life: {
         bg: '#edebfe' , 

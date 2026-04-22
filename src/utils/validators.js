@@ -1,6 +1,6 @@
 import * as Yup from 'yup';
 
-export const loginSchema = Yup.object({
+export const loginSchema = Yup.object({  //loginPage
   email: Yup.string()
     .email('Invalid email address')
     .required('Email is required'),
@@ -9,7 +9,7 @@ export const loginSchema = Yup.object({
     .required('Password is required'),
 });
 
-export const registerSchema = Yup.object({
+export const registerSchema = Yup.object({  //registerPage
   name: Yup.string()
     .min(2, 'Name must be at least 2 characters')
     .required('Name is required'),
@@ -24,7 +24,7 @@ export const registerSchema = Yup.object({
     .required('Please confirm your password'),
 });
 
-export const postSchema = Yup.object({
+export const postSchema = Yup.object({  //EditorPage
   title: Yup.string()
     .min (5, 'Title must be atleast 5 characters')
     .max (120 , 'Title must be under 120 characters')
