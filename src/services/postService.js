@@ -50,7 +50,7 @@ const savePosts = () => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(localPosts));
 };
 
-//add shema Validation
+//add schema Validation
 const validatePostData = (postData) => {
   const errors = [];
   if (!postData.title?.trim()) errors.push('Title required');
