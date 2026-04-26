@@ -6,7 +6,7 @@ import ROUTES from "../../routes/routePaths";
 const PostDetail = ({post, currentUser , onDelete }) => {
     const navigate = useNavigate();
 
-    const isAuthor = currentUser?.id === post?.userId || currentUser?.role === 'admin';
+    const isAuthor = currentUser?.id === post?.userId || currentUser?.role === 'admin';    //determin if action button should be shown
 
     return (
         <div className="post-detail">

@@ -1,8 +1,8 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { TOKEN_KEY, USER_KEY } from '../../utils/constants';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';               //async action handling(pending/fulfilled/rejected)
+import { TOKEN_KEY, USER_KEY } from '../../utils/constants';                    //localStorage key constants from project utilities
 
 // HELPERS 
-const loadFromStorage = () => {
+const loadFromStorage = () => {                                           //retrives persisted auth state on app initialization. safely handles JSON.parse errors
   try {
     const token = localStorage.getItem(TOKEN_KEY);
     const user  = JSON.parse(localStorage.getItem(USER_KEY));
@@ -12,12 +12,12 @@ const loadFromStorage = () => {
   }
 };
 
-const saveToStorage = (token, user) => {
+const saveToStorage = (token, user) => {                      // saves token user in localstorage after successful login/register
   localStorage.setItem(TOKEN_KEY, token);
   localStorage.setItem(USER_KEY, JSON.stringify(user));
 };
 
-const clearStorage = () => {
+const clearStorage = () => {                                  // remove auth data from localStorage on logout
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
 };
@@ -97,12 +97,12 @@ const authSlice = createSlice({
   },
 
   reducers: {
-    clearAuthError: (state) => {
+    clearAuthError: (state) => {                   //synchronous action to reset the error state 
       state.error = null;
     },
   },
 
-  extraReducers: (builder) => {
+  extraReducers: (builder) => {                  
     // LOGIN
     builder
       .addCase(loginUser.pending, (state) => {

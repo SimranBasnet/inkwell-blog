@@ -6,15 +6,15 @@ import ROUTES from "../../routes/routePaths";
 import Loader from "../../components/common/Loader";
 import Alert from "../../components/common/Alert";
 import PostDetail from '../../pages/blog/PostDetail';
-import DeletedModal from '../../components/common/DeleteModal'
+import DeleteModal from '../../components/common/DeleteModal';
 import usePageTitle from "../../hooks/usePageTitle";
   
 const PostDetailPage = () => {
     usePageTitle('Post');
 
-    const { id } = useParams ();
+    const { id } = useParams();
     const navigate = useNavigate();
-    const { auth } = useAuth();
+    const { user } = useAuth();
     const {
         selectedPost,
         loading,
@@ -25,35 +25,35 @@ const PostDetailPage = () => {
         incrementView,
     } = usePosts ();
 
-    const [deletedTarget , setDeletedTarget] = useState(null);
-    const [deleting , setDeleting] = useState(false);
-    const hasIncremented = useRef(false);
+    const [deletedTarget, setDeletedTarget] = useState(null);
+    const [deleting , setDeleting] = useState(false); //Modal loading
+    const hasIncremented = useRef(false);  //View count once/visit
 
     useEffect(() => {
-        loadPostById(id);
+        loadPostById(id);                                                       //sets selectedPost
 
         if(!hasIncremented.current){
             hasIncremented.current = true;
-            incrementView(id);
+            incrementView(id);                                                // once per load
         }
 
         return () => 
-            clearSelected();
+            clearSelected();                                                  // cleanup unmount
     }, [id]);
         
     const handleDelete = async () => {
         if (! deletedTarget) return;
-        setDeleting (true);
-        await removePost (deletedTarget.id);
+        setDeleting(true);
+        await removePost(deletedTarget.id);
         setDeleting(false);
         setDeletedTarget(null);
-        navigate(ROUTES.HOME);
+        navigate(ROUTES.HOME);                                                 //Reset
     };
 
     if (loading ) {
         return (
             <div className="page-md">
-                <Loader text = "Loading post.."/>
+                <Loader text="Loading post..." />
             </div>
         );
     }
@@ -93,17 +93,18 @@ const PostDetailPage = () => {
 
     return(
         <div className="page-md">
-            {deletedTarget && (
-                <DeletedModal
-                post = {deletedTarget}
-                onConfirm = {handleDelete}
-                onCancel = {() => setDeletedTarget(null)}
+{deletedTarget && (
+                <DeleteModal
+                  post={deletedTarget}
+                  onConfirm={handleDelete}
+                  onCancel={() => setDeletedTarget(null)}
+                  loading={deleting}
                 />
             )}
 
             <PostDetail
             post = {selectedPost}
-            currentUser = {auth}
+            currentUser = {user}
             onDelete = { (post) => setDeletedTarget(post)}
             />
         </div>

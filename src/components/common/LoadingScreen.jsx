@@ -2,7 +2,7 @@
 const LoadingScreen = () =>(
     <div style = {styles.wrap}>
         <div style = {styles.logo}>✒ Inkwell.</div>
-        <div styles = {styles.spinner}/>
+        <div style = {styles.spinner}/>
     </div>
 );
 

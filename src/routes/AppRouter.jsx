@@ -24,8 +24,8 @@ const AppRouter = () => (
         <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
         <Route path={ROUTES.NEW_POST}  element={<EditorPage />} />
         <Route path={ROUTES.EDIT_POST} element={<EditorPage />} />
-        <Route path = '*' element = {<NotFoundPage/>}/>
       </Route>
+      <Route path='*' element={<NotFoundPage/>} />
     </Routes>
   </BrowserRouter>
 );

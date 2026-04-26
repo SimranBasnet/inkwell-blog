@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import useAuth from '../../hooks/useAuth';
-import useForm from '../../hooks/useForm';
-import { loginSchema } from '../../utils/validators';
-import ROUTES from '../../routes/routePaths';
-import usePageTitle from '../../hooks/usePageTitle';
+import useAuth from '../../hooks/useAuth'; //custom auth hook: provides login(), loading , error, clearError
+import useForm from '../../hooks/useForm'; // custom form hook:manages values , errors , touched , handlers , validation
+import { loginSchema } from '../../utils/validators'; // yup/Zod-like schemafor email/password validation
+import ROUTES from '../../routes/routePaths'; 
+import usePageTitle from '../../hooks/usePageTitle'; //sets document title to "Sign-in"
 
 const LoginPage = () => {
   usePageTitle('Sign in');

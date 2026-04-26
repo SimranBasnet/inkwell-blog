@@ -1,24 +1,23 @@
+import { useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import usePosts  from '../../hooks/usePosts';
+import useAuth   from '../../hooks/useAuth';
+import useForm   from '../../hooks/useForm';
+import PostEditor from '../../components/posts/PostEditor';
+import Loader     from '../../components/common/Loader';
+import Toast from '../../components/common/Toast';
+import { postSchema } from '../../utils/validators';
+import ROUTES from '../../routes/routePaths';
+import usePageTitle from '../../hooks/usePageTitle';
 
-    import { useEffect, useState } from 'react';
-    import { useParams, useNavigate } from 'react-router-dom';
-    import usePosts  from '../../hooks/usePosts';
-    import useAuth   from '../../hooks/useAuth';
-    import useForm   from '../../hooks/useForm';
-    import PostEditor from '../../components/posts/PostEditor';
-    import Loader     from '../../components/common/Loader';
-    import Toast from '../../components/common/Toast';
-    import { postSchema } from '../../utils/validators';
-    import ROUTES from '../../routes/routePaths';
-    import usePageTitle from '../../hooks/usePageTitle';
+const EditorPage = () => {
+    const { id }   = useParams();        
+    const navigate = useNavigate();
+    const { user } = useAuth();
 
-    const EditorPage = () => {
-        const { id }       = useParams();        
-        const navigate     = useNavigate();
-        const { user }     = useAuth();
+    const isEditMode = Boolean(id);
 
-        const isEditMode = Boolean(id);
-
-        usePageTitle(isEditMode? 'Edit post' : 'New post');
+    usePageTitle(isEditMode ? 'Edit post' : 'New post');
 
     const {
         posts,
@@ -26,7 +25,6 @@
         loading,
         saving,
         error,
-        successMsg,
         loadPostById,
         addPost,
         editPost,
@@ -35,110 +33,107 @@
         clearSelected,
     } = usePosts();
 
-    const [selectedTags, setSelectedTags]   = useState([]);
-    const [tagError,     setTagError]       = useState('');
-    const [localSuccess, setLocalSuccess]   = useState('');
+    const [selectedTags, setSelectedTags] = useState([]);
+    const [tagError,     setTagError]     = useState('');
+    const [localSuccess, setLocalSuccess] = useState('');
+    const [localError,   setLocalError]   = useState('');
 
-    const form = useForm(
-        { title: '', body: '' },
-        postSchema
-    );
+    const form = useForm({ title: '', body: '' }, postSchema);
 
-    // On mount: load post if editing 
-    useEffect(() => {
+    useEffect(() => { 
         clearError();
         clearSuccess();
-
         if (isEditMode) {
-        
-        const cached = posts.find((p) => p.id === Number(id));
-        if (cached) {
-            form.setAllValues({ title: cached.title, body: cached.body });
-            setSelectedTags(cached.tags || []);
-        } else {
-            loadPostById(id);
+            const cached = posts.find((p) => p.id === Number(id));
+            if (cached) {
+                form.setAllValues({ title: cached.title, body: cached.body });
+                setSelectedTags(cached.tags || []);
+            } else {
+                loadPostById(id);
+            }
         }
-        }
-
         return () => clearSelected();
     }, [id]);
 
-    //Populate form when selectedPost arrives from API 
     useEffect(() => {
         if (isEditMode && selectedPost) {
-        form.setAllValues({ title: selectedPost.title, body: selectedPost.body });
-        setSelectedTags(selectedPost.tags || []);
+            form.setAllValues({ title: selectedPost.title, body: selectedPost.body });
+            setSelectedTags(selectedPost.tags || []);  
         }
     }, [selectedPost]);
 
-       //  only owner can edit 
     useEffect(() => {
         if (isEditMode && selectedPost && user) {
-        if (selectedPost.userId !== user.id) {
-            navigate(ROUTES.HOME);
-        }
+            if (selectedPost.userId !== user.id) {
+                navigate(ROUTES.HOME);
+            }
         }
     }, [selectedPost, user]);
 
-    // Tag toggle
     const handleTagToggle = (tag) => {
         setTagError('');
         setSelectedTags((prev) =>
-        prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+            prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
         );
     };
 
-    // Submit
     const handleSubmit = async (e) => {
         e.preventDefault();
-
-        const isValid = await form.validate();
+        setLocalError('');
 
         if (selectedTags.length === 0) {
-        setTagError('Please select at least one tag.');
-        return;
+            setTagError('Please select at least one tag.');
+            return;
         }
 
+        const isValid = await form.validate();
         if (!isValid) return;
 
+        const wordCount = form.values.body.trim().split(/\s+/).filter(Boolean).length;
+        if (wordCount < 50) {
+            setLocalError('Content must be at least 50 words.');
+            return;
+        }
+
         const payload = {
-        title:      form.values.title.trim(),
-        body:       form.values.body.trim(),
-        tags:       selectedTags,
-        userId:     user.id,
-        authorName: user.name,
+            title:      form.values.title.trim(),
+            body:       form.values.body.trim(),
+            tags:       selectedTags,
+            userId:     user.id,
+            authorName: user.name,
         };
 
         if (isEditMode) {
-        const existing = selectedPost ||
-            posts.find((p) => p.id === Number(id));
-        const result = await editPost({ ...existing, ...payload });
-        if (result && !result.error) {
-            setLocalSuccess('Post updated successfully!');
-            setTimeout(() => navigate(ROUTES.DASHBOARD), 1200);
-        }
+            const existing = selectedPost || posts.find((p) => p.id === Number(id));
+            const result = await editPost({ ...existing, ...payload });
+            if (result.meta.requestStatus === 'fulfilled') {
+                setLocalSuccess('Post updated successfully!');
+                setTimeout(() => navigate(ROUTES.DASHBOARD), 1200);
+            } else {
+                setLocalError(result.payload || 'Failed to update post.');
+            }
         } else {
-        const result = await addPost(payload);
-        if (result && !result.error) {
-            setLocalSuccess('Post published!');
-            setTimeout(() => navigate(ROUTES.DASHBOARD), 1200);
-        }
+            const result = await addPost(payload);
+            if (result.meta.requestStatus === 'fulfilled') {
+                setLocalSuccess('Post published!');
+                setTimeout(() => navigate(ROUTES.DASHBOARD), 1200);
+            } else {
+                setLocalError(result.payload || 'Failed to publish post.');
+            }
         }
     };
 
-      //  Loading state (edit mode fetching post)
     if (isEditMode && loading && !selectedPost) {
         return (
-        <div className="page-md">
-            <Loader text="Loading post…" />
-        </div>
+            <div className="page-md">
+                <Loader text="Loading post…" />
+            </div>
         );
     }
 
-         return (
+    return (
         <div className="page-md">
 
-            {/* Header */}
             <button
                 className="back-link"
                 onClick={() => navigate(ROUTES.DASHBOARD)}
@@ -157,19 +152,17 @@
                 </p>
             </div>
 
-            {/* Alerts */}
             <Toast
                 message={localSuccess}
                 type="success"
                 onClose={() => setLocalSuccess('')}
             />
             <Toast
-                message={error}
+                message={localError || error}
                 type="error"
-                onClose={clearError}
+                onClose={() => { setLocalError(''); clearError(); }}
             />
 
-            {/* Form */}
             <form onSubmit={handleSubmit} noValidate>
                 <PostEditor
                     values={form.values}
@@ -183,7 +176,6 @@
                     tagError={tagError}
                 />
 
-                {/* Action buttons */}
                 <div style={styles.actions}>
                     <button
                         type="button"
@@ -193,7 +185,6 @@
                     >
                         Cancel
                     </button>
-
                     <button
                         type="submit"
                         className="btn btn-primary"
@@ -209,7 +200,8 @@
         </div>
     );
 };
-    const styles = {
+
+const styles = {
     pageHeader: {
         marginBottom: '1.75rem',
     },
@@ -231,6 +223,6 @@
         paddingTop:     '1.25rem',
         borderTop:      '1px solid var(--border)',
     },
-    };
+};
 
-    export default EditorPage;
+export default EditorPage;

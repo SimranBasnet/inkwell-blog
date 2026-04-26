@@ -13,7 +13,7 @@ import ROUTES from "../../routes/routePaths";
 import usePageTitle from "../../hooks/usePageTitle";
 
 const DashboardPage = () => {
-    usePageTitle('DashBoard');
+usePageTitle('Dashboard');
 
     const navigate = useNavigate();
     const {user} = useAuth();
@@ -28,23 +28,24 @@ const DashboardPage = () => {
         clearSuccess,
     } = usePosts();
 
-    const [tab , setTab ] = useState('mine');
+const [tab, setTab] = useState('mine');
     const [search, setSearch] = useState('');
-    const [activeTag , setActiveTag ] = useState('All');
-    const [currentPage  , setCurrentPage ] = useState(1);
+    const [activeTag, setActiveTag] = useState('All')
+    const [currentPage, setCurrentPage] = useState(1)
+
     const [deleteTarget , setDeleteTarget] = useState(null);
     const [deleting , setDeleting ] = useState(false);
 
     useEffect(() => {
-        loadPosts();
-        clearError();
+        loadPosts();                                                                   //mount
+        clearError();                                                                  // cleanup
         return () => clearSuccess();
     } , []);
 
-    useEffect(() => {setCurrentPage(1);}, [tab, search , activeTag]);
+    useEffect(() => {setCurrentPage(1);}, [tab, search , activeTag]);                 //Tab/filter :reset
 
     useEffect(() => {
-        if (successMsg) {
+        if (successMsg) {                                                             //Autoclear 3s
             const t = setTimeout(clearSuccess , 3000);
             return() => clearTimeout(t);
         }
@@ -53,7 +54,7 @@ const DashboardPage = () => {
    //derived data
 
     const myPosts = useMemo(() => 
-        posts.filter((p) => p.userId === user?.id),
+        posts.filter((p) => p.userId === Number(user?.id)),
         [posts,user]
     );
 
@@ -83,7 +84,7 @@ const DashboardPage = () => {
     [filtered, currentPage]
     );
 
-    const myViews = useMemo(() => 
+    const myViews = useMemo(() =>                                                       //avg views/posts
         myPosts.reduce((acc , p) => acc + (p.views || 0) , 0),
         [myPosts]
     );
@@ -230,7 +231,7 @@ const DashboardPage = () => {
         {!loading && (
             <p style={styles.resultCount}>
                 Showing {filtered.length} post{filtered.length !== 1 ? 's' : ''}
-                {activeTag !== 'All' && ` in ${activeTag}`}
+                {activeTag !== 'All' && ` tagged"${activeTag}"`}
                 {search && ` matching "${search}"`}
             </p>
         )}

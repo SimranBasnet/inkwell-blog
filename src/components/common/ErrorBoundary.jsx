@@ -3,14 +3,14 @@ import { Component } from "react";
 class ErrorBoundary extends Component{
     constructor (props) {
         super(props);
-        this.state = {hasError: false , error: null };
+        this.state = {hasError: false , error: null };  // tracks wheather an error has been caught and store the error object for display
     }
 
-    static getDerivedStateFromError(error) {
+    static getDerivedStateFromError(error) {              //throws an eroor and retunrs the object to update the state
         return {hasError: true, error};
     }
 
-    componentDidCatch(error, info) {
+    componentDidCatch(error, info) {                 //use for side effect like logging errors to an external monitoring service or simply to the console
         console.error('ErrorBoundary caught:', error, info);
     }
 

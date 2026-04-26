@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import useAuth from '../../hooks/useAuth';
-import useForm from '../../hooks/useForm';
-import { registerSchema } from '../../utils/validators';
+import { Link, useNavigate } from 'react-router-dom';
+import useAuth from '../../hooks/useAuth'; // Provides register(),loading, error, ClearError
+import useForm from '../../hooks/useForm'; //Manages form state/vallidation
+import { registerSchema } from '../../utils/validators'; //Schema likely validates name, emaail, password match/strength
 import ROUTES from '../../routes/routePaths';
-import usePageTitle from '../../hooks/usePageTitle';
+import usePageTitle from '../../hooks/usePageTitle'; //sets title("Create account")
 
 const RegisterPage = () => {
   usePageTitle('Create account');
 
-  const [showPassword , setShowPassword ] = useState(false);
+const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   
+  const navigate = useNavigate();
   const { register, loading, error, clearError } = useAuth();
   const { values, errors, touched, handleChange, handleBlur, validate } =
     useForm({ name: '', email: '', password: '', confirmPassword: '' }, registerSchema);  //handles state/values validation via registerSchema
@@ -21,7 +23,10 @@ const RegisterPage = () => {
     e.preventDefault();
     const isValid = await validate();
     if (!isValid) return;
-    await register(values);
+    const result = await register(values);
+    if (result && !result.error) {
+      navigate(ROUTES.HOME);
+    }
   };
 
   const fields = [
@@ -46,7 +51,13 @@ const RegisterPage = () => {
               <label style={styles.label}>{f.label}</label>
               <input
                 style={styles.input}
-                type={f.name === 'password' || f.name === 'confirmPassword' ? (showPassword ? 'text' : 'password') : f.type}
+                type={
+                f.name === 'password' 
+                  ? (showPassword ? 'text' : 'password')
+                  : f.name === 'confirmPassword'
+                  ? (showConfirmPassword ? 'text' : 'password')
+                  : f.type
+              }
                 name={f.name}
                 value={values[f.name]}
                 onChange={handleChange}
@@ -58,12 +69,15 @@ const RegisterPage = () => {
                 <span style={styles.error}>{errors[f.name]}</span>
               )}
               {(f.name === 'password' || f.name === 'confirmPassword') && (
-                <div style={{display : 'flex', justifyContent :'flex-end' , marginTop : '.3rem'}}>
+                <div style={styles.toggleContainer}>
                   <span
-                    style={{fontSize: '.75rem' , cursor  :'pointer' , color :'#c0392b'}}
-                    onClick={() => setShowPassword(prev => !prev)}
+                  style={styles.toggleText}
+                  onClick={() => {
+                  if (f.name === 'password') setShowPassword(prev => !prev);
+                  else setShowConfirmPassword(prev => !prev);
+                }}
                   >
-                    {showPassword ? 'Hide' : 'Show'} password
+                    {f.name === 'password' ? (showPassword ? 'Hide' : 'Show') : (showConfirmPassword ? 'Hide' : 'Show')} password
                   </span>
                 </div>
               )}
@@ -189,6 +203,18 @@ const styles = {
     color: '#c0392b', 
     fontWeight: 600, 
     textDecoration: 'none' 
+  },
+
+  toggleContainer: {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    marginTop: '.3rem'
+  },
+
+  toggleText:{
+    fontSize: '.75rem',
+    cursor: 'pointer',
+    color: '#c0392b'
   },
 };
 

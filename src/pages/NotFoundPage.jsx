@@ -9,14 +9,14 @@ const NotFoundPage = () => {
 
     return(
         <div className="page" style = {styles.wrap}>
-            <div style = {styles.code}>404</div>
-            <h1 style = {styles.title}>Page Not Found</h1>
+            <div style={styles.code}>404</div>
+            <h1 style={styles.title}>Page Not Found</h1>
             <p style={styles.sub}>
-                The page you are lookinh for doesnot exist or have been moved.
+                The page you are looking for doesn't exist or have been moved.
             </p>
             <div style = {styles.actions}>
                 <button 
-                    className="btn brn-primary"
+                    className="btn btn-primary"
                     onClick ={ () => navigate(ROUTES.HOME)}
                 >
                     Go to home

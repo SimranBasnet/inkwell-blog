@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import usePosts from '../../hooks/usePosts';
+import usePosts from '../../hooks/usePosts'; 
 import useAuth from '../../hooks/useAuth';
 import PostCard from "../../components/posts/PostCard";
 import Loader from '../../components/common/Loader';
@@ -18,15 +18,15 @@ const HomePage = () => {
   
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
-  const { posts, loading, error, loadPosts } = usePosts();
+  const { posts, loading, error, loadPosts } = usePosts(); // fetches from postSlice/postService
 
-  const [search,      setSearch]      = useState('');
-  const [activeTag,   setActiveTag]   = useState('All');
+  const [search,      setSearch]      = useState(''); //title/body search
+  const [activeTag,   setActiveTag]   = useState('All');  //reset page on filter
   const [currentPage, setCurrentPage] = useState(1);        
 
-  useEffect(() => { loadPosts(); }, [loadPosts]);            
+  useEffect(() => { loadPosts(); }, [loadPosts]);       //load on mount      
 
-  useEffect(() => { setCurrentPage(1); }, [search, activeTag]);
+  useEffect(() => { setCurrentPage(1); }, [search, activeTag]); //Reset page on filter
 
   const filtered = useMemo(() => {
     return posts.filter((p) => {
@@ -36,18 +36,22 @@ const HomePage = () => {
         p.body.toLowerCase().includes(search.toLowerCase());     
 
       const matchTag =
-        activeTag === 'All' || p.tags?.includes(activeTag);
+        activeTag === 'All' || p.tags?.includes(activeTag);  //filtering (client-side , performant)
 
       return matchSearch && matchTag;
     });
   }, [posts, search, activeTag]);
 
+  //Pagination
+  
   const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE); 
   const paginated  = filtered.slice(
     (currentPage - 1) * POSTS_PER_PAGE,
     currentPage * POSTS_PER_PAGE
   );
 
+  //Stats
+  
   const totalViews = posts.reduce((acc, p) => acc + (p.views || 0), 0);
   const avgRead    = posts.length
     ? Math.round(posts.reduce((a, p) => a + (p.readTime || 4), 0) / posts.length)

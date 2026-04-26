@@ -1,4 +1,3 @@
-
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import {
   createPostAPI,
@@ -57,9 +56,13 @@ export const updatePost = createAsyncThunk(
 
 export const incrementViews = createAsyncThunk(
   'posts/incrementViews',
-    async (id) => {
-  const updatedPost = await incrementViewsAPI(id);
-  return updatedPost;
+    async (id, { rejectWithValue }) => {
+  try {
+    const updatedPost = await incrementViewsAPI(id);
+    return updatedPost;
+  } catch (err) {
+    return rejectWithValue(err.message);
+  }
 });
 
 export const deletePost = createAsyncThunk(
@@ -167,6 +170,7 @@ const postsSlice = createSlice({
         state.error   = null;
       })
       .addCase(deletePost.fulfilled, (state, action) => { 
+        state.loading    = false;
         state.posts      = state.posts.filter((p) => p.id !== action.payload);
         state.successMsg = 'Post deleted successfully';
       })

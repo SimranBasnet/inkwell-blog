@@ -73,6 +73,7 @@ const useForm = (initialValues, validationSchema) => {
     validate,
     reset,
     setValue,
+    setAllValues,
   };
 };
 

@@ -5,13 +5,13 @@ import ROUTES from "../../routes/routePaths";
 import { useState } from "react";
 
 const Nav = () => {
-  const { user, isAuthenticated, logout } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
-  const navigate = useNavigate();
+  const { user, isAuthenticated, logout } = useAuth();          //custom hook for authentication stste
+  const { isDark, toggleTheme } = useTheme();                  //custom hook for dark/light theme state toogle
+  const navigate = useNavigate();                               //programmatic navigation
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const close = () => setMenuOpen(false);
-  const navTo = (route) => { navigate(route); close(); };
+  const close = () => setMenuOpen(false);                       
+  const navTo = (route) => { navigate(route); close(); };       //close mobile menu
 
   return (
  
