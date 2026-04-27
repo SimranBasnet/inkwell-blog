@@ -6,7 +6,7 @@ export const loginAPI = async ({ email, password}) => {
     
     const mockUsers = [
         { id : 1, name : 'Ram' , email : 'ram123@gmail.com' , password: 'password'},
-        { id : 2, name  : 'Shyam', email : 'shyam@gmail.com' , password : 'password'},
+        { id : 2, name  : 'Shyam', email : 'admin@gmail.com' , password : 'adminadmin'},
     ];
 
     const found = mockUsers.find(
@@ -27,7 +27,7 @@ export const loginAPI = async ({ email, password}) => {
 export const registerAPI = async ({name , email, password}) => {
     await new Promise ((r) => setTimeout(r, 600));
 
-    const taken = [ 'sim123@gmail.com' , 'Aru123@gamil.com' ];
+    const taken = [ 'ram123@gmail.com' , 'admin@gamil.com' ];
     if (taken.includes(email)) {
         throw new Error ('Email is already registered');
     };
