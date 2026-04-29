@@ -1,4 +1,4 @@
-export const TAGS = [ 'Tech' , 'Life' , 'Travel' , 'Science' , 'Culture' , 'Health'];  //Tag System
+  export const TAGS = [ 'Tech' , 'Life' , 'Travel' , 'Science' , 'Culture' , 'Health'];  //Tag System
 
 export const POSTS_PER_PAGE = 6;  //pagination
 

@@ -90,7 +90,7 @@ const authSlice = createSlice({
   name: 'auth',
   initialState: {
     user,
-    token,
+    token,  
     loading:         false,
     error:           null,
     isAuthenticated: !!token,
@@ -106,7 +106,7 @@ const authSlice = createSlice({
     // LOGIN
     builder
       .addCase(loginUser.pending, (state) => {
-        state.loading = true;
+        state.loading = true; 
         state.error   = null;
       })
       .addCase(loginUser.fulfilled, (state, action) => {
